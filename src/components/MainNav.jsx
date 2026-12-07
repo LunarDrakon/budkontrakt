@@ -1,30 +1,29 @@
-import { NavLink } from 'react-router'
+
+import { NavLink, Link } from 'react-router'
 
 export default function MainNav() {
   return (
-    <nav>
-      <NavLink
-        to="/"
-        end
-      >
-        Головна
-      </NavLink>
+    <nav className="main-navigation">
+      <div className="navigation-inner">
+        <div className="navigation-links">
+          <NavLink to="/" end>
+            Головна
+          </NavLink>
 
-      {' | '}
+          <NavLink to="/services">
+            Наші послуги
+          </NavLink>
 
-      <NavLink
-        to="/services"
-      >
-        Наші послуги
-      </NavLink>
+          <NavLink to="/requests">
+            Заявки
+          </NavLink>
+        </div>
 
-      {' | '}
-
-      <NavLink
-        to="/requests"
-      >
-        Заявки
-      </NavLink>
+        <Link to="/requests/new" className="navigation-action">
+          Залишити заявку
+          <span aria-hidden="true">→</span>
+        </Link>
+      </div>
     </nav>
   )
 }

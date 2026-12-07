@@ -11,54 +11,83 @@ export default function ServiceDetailsPage() {
 
   if (!service) {
     return (
-      <section>
-        <h2>Послугу не знайдено</h2>
-        <p>
-          Такої послуги немає або її ідентифікатор неправильний.
-        </p>
-        <Link to="/services">
-          Повернутися до послуг
-        </Link>
+      <section className="service-details-page">
+        <div className="service-not-found">
+          <h2>Послугу не знайдено</h2>
+          <p>
+            Такої послуги немає або її ідентифікатор неправильний.
+          </p>
+          <Link to="/services" className="service-details-button">
+            Повернутися до послуг
+          </Link>
+        </div>
       </section>
     )
   }
 
   return (
-    <section>
-      <h2>{service.name}</h2>
+    <section className="service-details-page">
+      <div className="service-details-heading">
+        <span className="service-details-kicker">
+          ПОСЛУГИ КОМПАНІЇ
+        </span>
+        <h1>{service.name}</h1>
+        <p>Детальна інформація про обрану послугу.</p>
+      </div>
 
-      <p>
-        <strong>Категорія:</strong> {service.category}
-      </p>
+      <div className="service-details-card">
+        <div className="service-details-card-header">
+          <div>
+            <span className="service-details-label">Категорія</span>
+            <span className="service-details-category">
+              {service.category}
+            </span>
+          </div>
 
-      <p>
-        <strong>Опис:</strong> {service.description}
-      </p>
+          {service.available !== undefined && (
+            <span
+              className={
+                service.available
+                  ? 'service-details-availability is-available'
+                  : 'service-details-availability is-unavailable'
+              }
+            >
+              <span className="availability-dot" />
+              {service.available
+                ? 'Доступно'
+                : 'Тимчасово недоступно'}
+            </span>
+          )}
+        </div>
 
-      <p>
-        <strong>Ціна:</strong> {service.price}
-      </p>
+        <div className="service-details-content">
+          <div className="service-details-description">
+            <span className="service-details-label">Опис послуги</span>
+            <p>{service.description}</p>
+          </div>
 
-      {service.available !== undefined && (
-        <p>
-          <strong>Доступність:</strong>{' '}
-          {service.available
-            ? 'Доступно'
-            : 'Тимчасово недоступно'}
-        </p>
-      )}
+          <div className="service-details-price">
+            <span>Вартість послуги</span>
+            <strong>{service.price}</strong>
+          </div>
+        </div>
 
-      <p>
-        <Link to="/services">
-          Повернутися до всіх послуг
-        </Link>
-      </p>
+        <div className="service-details-actions">
+          <Link
+            to="/requests/new"
+            className="service-details-button service-details-button-primary"
+          >
+            Залишити заявку
+          </Link>
 
-      <p>
-        <Link to="/requests/new">
-          Залишити заявку
-        </Link>
-      </p>
+          <Link
+            to="/services"
+            className="service-details-button service-details-button-secondary"
+          >
+            Усі послуги
+          </Link>
+        </div>
+      </div>
     </section>
   )
 }

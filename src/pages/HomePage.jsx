@@ -1,106 +1,136 @@
-import { useEffect } from 'react';
-import { Link } from 'react-router';
-import { services } from '../data/services.js';
-import ServiceList from '../components/ServiceList.jsx';
-import Section from '../components/Section.jsx';
-import { useServiceFilter } from '../hooks/useServiceFilter';
-import { useSelectedService } from "../context/useSelectedService.js";
+
+import { useEffect } from 'react'
+import { Link } from 'react-router'
+import { services } from '../data/services.js'
+import ServiceList from '../components/ServiceList.jsx'
+import Section from '../components/Section.jsx'
+import { useServiceFilter } from '../hooks/useServiceFilter'
+import { useSelectedService } from '../context/useSelectedService.js'
 
 function HomePageContent() {
   const {
     searchText,
     setSearchText,
     visibleServices,
-  } = useServiceFilter(services);
+  } = useServiceFilter(services)
 
-  const { selectedService } = useSelectedService();
+  const { selectedService } = useSelectedService()
 
   useEffect(() => {
-    if (selectedService) {
-      document.title = `Послуга: ${selectedService.name}`;
-    } else {
-      document.title = 'Ремонтно-будівельна компанія';
-    }
+    document.title = selectedService
+      ? `Послуга: ${selectedService.name}`
+      : 'Ремонтно-будівельна компанія'
 
     return () => {
-      document.title = 'Ремонтно-будівельна компанія';
-    };
-  }, [selectedService]);
+      document.title = 'Ремонтно-будівельна компанія'
+    }
+  }, [selectedService])
 
   const requestLink = selectedService
     ? `/requests/new?serviceId=${selectedService.id}`
-    : '/requests/new';
+    : '/requests/new'
 
   return (
     <div className="home-page">
-      {/* Головний блок */}
-      <header className="hero-section">
-        <span className="hero-label">
-          НАДІЙНІСТЬ • ЯКІСТЬ • ПРОФЕСІОНАЛІЗМ
-        </span>
 
-        <h1>Ремонтно-будівельна компанія</h1>
+      {/* Головний екран */}
+      <section className="hero-section">
+        <div className="hero-content">
+          <span className="hero-label">
+            <span className="hero-label-dot" />
+            НАДІЙНІСТЬ • ЯКІСТЬ • ПРОФЕСІОНАЛІЗМ
+          </span>
 
-        <p>
-          Ми виконуємо ремонт квартир, будівництво будинків
-          та інші будівельні роботи. Переглядайте наші послуги
-          та залишайте заявку.
-        </p>
+          <h1>
+            Створюємо простір,
+            <br />
+            <span>у якому хочеться жити.</span>
+          </h1>
 
-        <div className="hero-actions">
-          <a className="btn btn-warning" href="#services">
-            Переглянути послуги
-          </a>
+          <p>
+            Ремонт квартир, будівництво будинків та інші
+            будівельні роботи. Допоможемо втілити ваші
+            ідеї в реальність.
+          </p>
 
-          <Link className="btn btn-light" to={requestLink}>
-            Залишити заявку
-          </Link>
-        </div>
-      </header>
+          <div className="hero-actions">
+            <a className="btn btn-warning" href="#services">
+              Переглянути послуги
+            </a>
 
-      {/* Інформація про компанію */}
-      <Section title="Про компанію">
-        <p>
-          Наша компанія виконує ремонтні та будівельні роботи
-          для квартир, приватних будинків та інших об'єктів.
-          Ми прагнемо забезпечити якісне виконання робіт
-          і зручну взаємодію із замовниками.
-        </p>
-
-        <div className="company-features">
-          <div className="feature-item">
-            <span className="feature-mark">01</span>
-            <h3>Якість робіт</h3>
-            <p>Увага до деталей на кожному етапі.</p>
+            <Link className="btn btn-light" to={requestLink}>
+              Залишити заявку
+            </Link>
           </div>
 
-          <div className="feature-item">
-            <span className="feature-mark">02</span>
-            <h3>Різні послуги</h3>
-            <p>Ремонт і будівництво для різних об'єктів.</p>
-          </div>
-
-          <div className="feature-item">
-            <span className="feature-mark">03</span>
-            <h3>Зручна заявка</h3>
-            <p>Опишіть свої потреби через форму на сайті.</p>
+          <div className="hero-trust">
+            <span>01 / Якість виконання</span>
+            <span>02 / Увага до деталей</span>
+            <span>03 / Зручна взаємодія</span>
           </div>
         </div>
-      </Section>
+
+        <div className="hero-decoration" aria-hidden="true">
+          <div className="hero-decoration-frame">
+            <span className="decoration-number">01</span>
+            <span className="decoration-line" />
+            <span className="decoration-text">BUILD YOUR FUTURE</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Про компанію */}
+      <section className="home-about-section">
+        <Section title="Про компанію">
+          <div className="about-intro">
+            <span className="section-kicker">ХТО МИ</span>
+
+            <p>
+              Наша компанія виконує ремонтні та будівельні роботи
+              для квартир, приватних будинків та інших об'єктів.
+              Ми прагнемо забезпечити якісне виконання робіт
+              і зручну взаємодію із замовниками.
+            </p>
+          </div>
+
+          <div className="company-features">
+            <article className="feature-item">
+              <span className="feature-mark">01</span>
+              <h3>Якість робіт</h3>
+              <p>
+                Увага до деталей на кожному етапі виконання.
+              </p>
+            </article>
+
+            <article className="feature-item">
+              <span className="feature-mark">02</span>
+              <h3>Різні послуги</h3>
+              <p>
+                Ремонт і будівництво для різних типів об'єктів.
+              </p>
+            </article>
+
+            <article className="feature-item">
+              <span className="feature-mark">03</span>
+              <h3>Зручна заявка</h3>
+              <p>
+                Можливість описати свої потреби через сайт.
+              </p>
+            </article>
+          </div>
+        </Section>
+      </section>
 
       {/* Каталог послуг */}
       <div id="services" className="services-section">
         <Section title="Наші послуги">
           <p className="section-description">
-            Оберіть потрібну послугу або скористайтеся пошуком
-            за назвою чи описом.
+            Оберіть потрібний напрям робіт або знайдіть послугу
+            за допомогою пошуку.
           </p>
 
           <div className="service-search">
-            <label
-              className="form-label"
-              htmlFor="service-search"
-            >
+            <label className="form-label" htmlFor="service-search">
               Пошук послуги
             </label>
 
@@ -108,9 +138,7 @@ function HomePageContent() {
               id="service-search"
               type="search"
               value={searchText}
-              onChange={(event) =>
-                setSearchText(event.target.value)
-              }
+              onChange={(event) => setSearchText(event.target.value)}
               placeholder="Наприклад, ремонт квартири"
               className="form-control"
             />
@@ -119,9 +147,7 @@ function HomePageContent() {
           {visibleServices.length === 0 ? (
             <div className="empty-services">
               <h3>Послуг не знайдено</h3>
-              <p>
-                Спробуйте змінити пошуковий запит.
-              </p>
+              <p>Спробуйте змінити пошуковий запит.</p>
             </div>
           ) : (
             <ServiceList services={visibleServices} />
@@ -137,30 +163,29 @@ function HomePageContent() {
       </div>
 
       {/* Заклик залишити заявку */}
-      <Section title="Потрібна будівельна послуга?">
-        <div className="request-callout">
-          <div>
-            <h3>Розкажіть нам про свої плани</h3>
-            <p>
-              Заповніть заявку, вкажіть потрібну послугу
-              та опишіть роботи, які необхідно виконати.
-            </p>
-          </div>
+      <section className="request-banner">
+        <div className="request-banner-content">
+          <span className="section-kicker">
+            ВАШ ПРОЄКТ ПОЧИНАЄТЬСЯ ТУТ
+          </span>
 
-          <Link
-            to={requestLink}
-            className="btn btn-primary"
-          >
-            Залишити заявку
-          </Link>
+          <h2>Маєте ідею? Допоможемо її реалізувати.</h2>
+
+          <p>
+            Розкажіть про роботи, які потрібно виконати,
+            залишивши заявку на сайті.
+          </p>
         </div>
-      </Section>
+
+        <Link to={requestLink} className="btn btn-warning">
+          Залишити заявку
+        </Link>
+      </section>
+
     </div>
-  );
+  )
 }
 
-function HomePage() {
-  return <HomePageContent />;
+export default function HomePage() {
+  return <HomePageContent />
 }
-
-export default HomePage;

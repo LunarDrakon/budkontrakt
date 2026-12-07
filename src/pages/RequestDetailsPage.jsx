@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import useRequests from '../hooks/useRequests'
@@ -22,26 +23,46 @@ export default function RequestDetailsPage() {
   )
 
   if (!request && loading) {
-    return <p>Завантаження заявки...</p>
+    return (
+      <section className="request-details-page">
+        <div className="request-details-message">
+          Завантаження заявки...
+        </div>
+      </section>
+    )
   }
 
   if (!request && error) {
     return (
-      <section>
-        <p role="alert">{error}</p>
-        <button type="button" onClick={() => refreshRequests()}>
-          Повторити завантаження
-        </button>
-        <p><Link to="/requests">Повернутися до заявок</Link></p>
+      <section className="request-details-page">
+        <div className="request-details-message request-details-error">
+          <h2>Не вдалося завантажити заявку</h2>
+          <p>{error}</p>
+          <button
+            className="details-button details-button-primary"
+            type="button"
+            onClick={() => refreshRequests()}
+          >
+            Повторити завантаження
+          </button>
+          <Link className="details-back-link" to="/requests">
+            Повернутися до заявок
+          </Link>
+        </div>
       </section>
     )
   }
 
   if (!request) {
     return (
-      <section>
-        <h2>Заявку не знайдено</h2>
-        <Link to="/requests">Повернутися до заявок</Link>
+      <section className="request-details-page">
+        <div className="request-details-message">
+          <h2>Заявку не знайдено</h2>
+          <p>Можливо, її було видалено або вона більше недоступна.</p>
+          <Link className="details-button details-button-primary" to="/requests">
+            Повернутися до заявок
+          </Link>
+        </div>
       </section>
     )
   }
@@ -76,39 +97,84 @@ export default function RequestDetailsPage() {
   }
 
   return (
-    <section>
-      <h2>Перегляд заявки</h2>
+    <section className="request-details-page">
+      <div className="request-details-heading">
+        <div>
+          <span className="request-details-kicker">ІНФОРМАЦІЯ ПРО ЗАМОВЛЕННЯ</span>
+          <h2>Перегляд заявки</h2>
+          <p>Детальна інформація про звернення клієнта.</p>
+        </div>
+
+        <Link to="/requests" className="details-button details-button-secondary">
+          До списку заявок
+        </Link>
+      </div>
 
       {deleteError && (
-        <p role="alert">{deleteError}</p>
+        <div className="request-details-alert" role="alert">
+          {deleteError}
+        </div>
       )}
 
-      <p><strong>Номер:</strong> {request.id}</p>
-      <p><strong>Послуга:</strong> {request.serviceId}</p>
-      <p><strong>Замовник:</strong> {request.customerName}</p>
-      <p><strong>Телефон:</strong> {request.phone}</p>
-      <p><strong>Опис робіт:</strong> {request.description}</p>
-      <p><strong>Площа:</strong> {request.area} м²</p>
-      <p>
-        <strong>Потрібні заміри:</strong>{' '}
-        {request.needsSurvey ? 'Так' : 'Ні'}
-      </p>
+      <div className="request-details-card">
+        <div className="request-details-card-header">
+          <div>
+            <span className="request-details-label">Номер заявки</span>
+            <h3>#{request.id}</h3>
+          </div>
+          <span className="request-details-status">Заявка</span>
+        </div>
 
-      <p>
-        <Link to={`/requests/${encodeURIComponent(request.id)}/edit`}>
-          Редагувати заявку
-        </Link>
-      </p>
+        <div className="request-details-grid">
+          <div className="request-detail-item">
+            <span>Послуга</span>
+            <strong>{request.serviceId}</strong>
+          </div>
 
-      <button
-        type="button"
-        onClick={handleDelete}
-        disabled={isDeleting}
-      >
-        {isDeleting ? 'Видалення...' : 'Видалити заявку'}
-      </button>
+          <div className="request-detail-item">
+            <span>Замовник</span>
+            <strong>{request.customerName}</strong>
+          </div>
 
-      <p><Link to="/requests">Назад до списку</Link></p>
+          <div className="request-detail-item">
+            <span>Номер телефону</span>
+            <strong>{request.phone}</strong>
+          </div>
+
+          <div className="request-detail-item">
+            <span>Площа приміщення</span>
+            <strong>{request.area} м²</strong>
+          </div>
+
+          <div className="request-detail-item request-detail-full">
+            <span>Опис робіт</span>
+            <strong>{request.description}</strong>
+          </div>
+
+          <div className="request-detail-item">
+            <span>Потрібні заміри</span>
+            <strong>{request.needsSurvey ? 'Так' : 'Ні'}</strong>
+          </div>
+        </div>
+
+        <div className="request-details-actions">
+          <Link
+            to={`/requests/${encodeURIComponent(request.id)}/edit`}
+            className="details-button details-button-primary"
+          >
+            Редагувати заявку
+          </Link>
+
+          <button
+            type="button"
+            className="details-button details-button-danger"
+            onClick={handleDelete}
+            disabled={isDeleting}
+          >
+            {isDeleting ? 'Видалення...' : 'Видалити заявку'}
+          </button>
+        </div>
+      </div>
     </section>
   )
 }

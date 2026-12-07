@@ -1,3 +1,4 @@
+
 import { useSearchParams } from 'react-router'
 import { services } from '../data/services.js'
 import ServiceList from '../components/ServiceList.jsx'
@@ -29,10 +30,24 @@ function ServicesPage() {
 
   return (
     <div className="services-page">
+      <div className="services-page-heading">
+        <span className="services-page-kicker">
+          НАШІ МОЖЛИВОСТІ
+        </span>
+        <h1>Послуги компанії</h1>
+        <p>
+          Ознайомтеся з напрямами робіт та оберіть послугу,
+          яка відповідає вашим потребам.
+        </p>
+      </div>
+
       <Section title="Усі послуги компанії">
-        <div className="mb-3">
-          <label htmlFor="service-search">
-            Пошук послуги:
+        <div className="services-search-panel">
+          <label
+            htmlFor="service-search"
+            className="services-search-label"
+          >
+            Знайти потрібну послугу
           </label>
 
           <input
@@ -40,13 +55,22 @@ function ServicesPage() {
             type="text"
             value={searchText}
             onChange={handleSearchChange}
-            placeholder="Введіть назву або опис послуги"
-            className="form-control"
+            placeholder="Введіть назву або опис послуги..."
+            className="form-control services-search-input"
           />
+
+          <span className="services-search-count">
+            Знайдено послуг: {visibleServices.length}
+          </span>
         </div>
 
         {visibleServices.length === 0 ? (
-          <p>За вашим запитом послуг не знайдено.</p>
+          <div className="services-empty-state">
+            <h3>Послуг не знайдено</h3>
+            <p>
+              Спробуйте змінити пошуковий запит або ввести іншу назву.
+            </p>
+          </div>
         ) : (
           <ServiceList services={visibleServices} />
         )}
